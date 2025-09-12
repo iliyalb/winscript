@@ -1,0 +1,18 @@
+/* Minimal animation helpers; Motion One will handle JS-triggered animations */
+
+.animated { animation-duration: 1s; animation-fill-mode: both; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translate3d(0, 20px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.fadeInUp { animation-name: fadeInUp; }
+
+.fadeIn { animation-name: fadeIn; }
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+
