@@ -1,0 +1,83 @@
+/* Minimal grid and utilities to replace Bootstrap usage */
+
+/* Reset and base */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; }
+body { margin: 0; }
+img { max-width: 100%; height: auto; display: inline-block; }
+
+/* Container */
+.container {
+  width: 100%;
+  padding-right: 15px;
+  padding-left: 15px;
+  margin-right: auto;
+  margin-left: auto;
+  max-width: 1140px;
+}
+
+/* Rows */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: -15px;
+  margin-left: -15px;
+}
+
+/* Columns */
+[class^="col-"], [class*=" col-"] {
+  position: relative;
+  width: 100%;
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+/* Small breakpoint */
+@media (min-width: 576px) {
+  .col-sm-4 { flex: 0 0 33.3333%; max-width: 33.3333%; }
+}
+
+/* Breakpoints */
+@media (min-width: 768px) {
+  .col-md-6 { flex: 0 0 50%; max-width: 50%; }
+  .col-md-3 { flex: 0 0 25%; max-width: 25%; }
+}
+
+@media (min-width: 992px) {
+  .col-lg-12 { flex: 0 0 100%; max-width: 100%; }
+  .col-lg-6  { flex: 0 0 50%;  max-width: 50%; }
+  .col-lg-4  { flex: 0 0 33.3333%; max-width: 33.3333%; }
+  .col-lg-3  { flex: 0 0 25%; max-width: 25%; }
+  .col-lg-9  { flex: 0 0 75%; max-width: 75%; }
+}
+
+/* Extra small generic */
+.col-6 { flex: 0 0 50%; max-width: 50%; }
+
+/* Utilities used */
+.text-center { text-align: center; }
+.text-lg-left { text-align: left; }
+@media (max-width: 991.98px) { .text-lg-left { text-align: inherit; } }
+.pull-left { float: left; }
+.justify-content-center { justify-content: center; }
+.btn-get-started, .cta-btn {
+  display: inline-block;
+  padding: 10px 25px;
+  color: #fff;
+  background: #2dc997;
+  border-radius: 25px;
+  transition: background .2s ease;
+}
+.btn-get-started:hover, .cta-btn:hover { background: #26b086; text-decoration: none; }
+
+/* Mobile nav helpers */
+body.mobile-nav-active { overflow: hidden; }
+#mobile-body-overly { position: fixed; top: 0; left: 0; right:0; bottom:0; background: rgba(0,0,0,.6); z-index: 998; }
+#mobile-nav { position: fixed; top:0; left:0; bottom:0; width: 260px; background: #fff; z-index: 999; overflow-y: auto; transform: translateX(-100%); transition: transform .25s ease; padding: 20px; }
+body.mobile-nav-active #mobile-nav { transform: translateX(0); }
+#mobile-nav-toggle { position: fixed; left: 15px; top: 15px; z-index: 1000; background: transparent; border: 0; }
+
+/* Back to top */
+.back-to-top { position: fixed; display: none; right: 15px; bottom: 15px; z-index: 1000; background: #2dc997; color: #fff; width: 36px; height: 36px; border-radius: 50%; text-align: center; line-height: 36px; }
+
+
